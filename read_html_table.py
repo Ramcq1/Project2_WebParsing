@@ -1,23 +1,3 @@
-"""
-Project 2 - Python Web Page Parsing
-Author: Rashaa McQueen
-
-Description:
-This program reads HTML tables from a URL or local HTML file
-and writes the first table found to a CSV file.
-
-It works for ANY webpage containing HTML tables.
-
-Uses ONLY Python standard libraries.
-
-How to Run:
-    python read_html_table.py <URL|FILENAME>
-
-Example:
-    python read_html_table.py comparison.html
-    python read_html_table.py https://en.wikipedia.org/wiki/Comparison_of_programming_languages
-"""
-
 import sys
 import csv
 import urllib.request
@@ -25,9 +5,7 @@ from html.parser import HTMLParser
 
 
 def read_input(source):
-    """
-    Reads HTML content from URL or local file.
-    """
+    
     if source.startswith("http://") or source.startswith("https://"):
         with urllib.request.urlopen(source) as response:
             return response.read().decode("utf-8")
@@ -37,10 +15,7 @@ def read_input(source):
 
 
 class TableParser(HTMLParser):
-    """
-    Generic HTML table parser.
-    Extracts all tables found in the HTML.
-    """
+    
 
     def __init__(self):
         super().__init__()
@@ -83,9 +58,7 @@ class TableParser(HTMLParser):
 
 
 def write_csv(table, filename):
-    """
-    Writes table data to CSV file.
-    """
+   
     with open(filename, "w", newline="", encoding="utf-8") as csvfile:
         writer = csv.writer(csvfile)
         for row in table:
